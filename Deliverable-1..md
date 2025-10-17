@@ -60,34 +60,34 @@
 
 ---
 
-## Requisitos no funcionales:
+## Requisitos no funcionales
 
-| Categoría    | Requisito                                      | Calidad del servicio o restricción asociada                                                                                     |
-| :----------- | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
-| **Rnf 1.1**  | Disponibilidad                                 | Los documentos críticos deben estar disponibles con una disponibilidad mensual ≥ 99.9%.                                         |
-| **Rnf 1.2**  | —                                              | La API del operador debe mantener una disponibilidad mensual ≥ 99.5%.                                                           |
-| **Rnf 2.1**  | Confidencialidad                               | Los documentos solo pueden ser visibles por el usuario asociado y, temporalmente, por entidades autorizadas por el usuario.     |
-| **Rnf 2.2**  | —                                              | El control de acceso a documentos debe impedir accesos no autorizados.                                                          |
-| **Rnf 3.1**  | Autenticación                                  | El portal del operador (ciudadano/admin) debe aplicar políticas de contraseña y soportar MFA opcional.                          |
-| **Rnf 3.2**  | —                                              | El canal operador↔operador debe usar mTLS y firmas HMAC u OAuth2 Client Credentials, con rotación de credenciales ≤ 180 días.   |
-| **Rnf 4.1**  | Autorización                                   | Implementar controles de autorización por recurso (RBAC/ABAC) para carpeta/documento.                                           |
-| **Rnf 4.2**  | —                                              | Garantizar 0 accesos indebidos a documentos en pruebas funcionales y de seguridad.                                              |
-| **Rnf 5.1**  | Rendimiento / Latencia                         | La emisión de URLs pre-firmadas debe cumplir p50 ≤ 200 ms y p95 ≤ 500 ms.                                                       |
-| **Rnf 5.2**  | —                                              | El procesamiento de metadatos de transferencia operador↔operador debe cumplir p95 ≤ 2 s (excluye I/O de binario).               |
-| **Rnf 6.1**  | Usabilidad                                     | La interfaz debe ser utilizable por la población general, incluyendo usuarios con baja apropiación tecnológica.                 |
-| **Rnf 6.2**  | —                                              | Los flujos clave (registro, autenticación y subida) deben cumplir WCAG 2.1 AA.                                                  |
-| **Rnf 7.1**  | Escalabilidad                                  | La solución debe escalar para cobertura nacional sin violar SLOs.                                                               |
-| **Rnf 7.2**  | —                                              | El tiempo de autoscaling ante picos debe ser < 60 s bajo la carga objetivo.                                                     |
-| **Rnf 8.1**  | Almacenamiento                                 | Los documentos certificados deben mantenerse sin limitación de tamaño.                                                          |
-| **Rnf 8.2**  | —                                              | La plataforma de almacenamiento debe garantizar alta durabilidad de objetos (≈ 11×9).                                           |
-| **Rnf 9.1**  | Observabilidad                                 | Los flujos críticos (subida de documentos y transferencia) deben tener trazabilidad ≥ 90% con métricas y logs correlacionables. |
-| **Rnf 9.2**  | —                                              | Deben existir tableros y alertas para disponibilidad, latencia y errores de los CU3 y CU5.                                      |
-| **Rnf 10.1** | Resiliencia                                    | Deben existir circuit breakers, timeouts y reintentos con backoff + jitter en llamadas externas.                                |
-| **Rnf 10.2** | —                                              | Debe existir cola de mensajes con DLQ para fallos de ingestión/transferencia y una tasa de reintentos exitosos ≥ 95%.           |
-| **Rnf 11.1** | Privacidad y logs                              | Se debe minimizar PII en logs y aplicar mascaramiento donde corresponda.                                                        |
-| **Rnf 11.2** | —                                              | La retención y borrado de logs deben cumplir la política definida para el proyecto.                                             |
-| **Rnf 12.1** | Restricción arquitectónica: rol del hub MinTIC | El hub actúa como directorio y registro; no transporta documentos.                                                              |
-| **Rnf 12.2** | —                                              | Minimizar información y transacciones cursadas por el hub.                                                                      |
+|              | **Categoría**                                  | **Requisito**                                                                                                                    | **Calidad del servicio o Restricción asociada**            |
+| :----------- | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------- |
+| **Rnf 1.1**  | Disponibilidad                                 | Los documentos críticos deben estar disponibles con una disponibilidad mensual ≥ 99.9%.                                          | Documentos críticos ≥ 99.9% mensual.                       |
+| **Rnf 1.2**  |                                                | La API del operador debe mantener una disponibilidad mensual ≥ 99.5%.                                                            | API del operador ≥ 99.5% mensual.                          |
+| **Rnf 2.1**  | Confidencialidad                               | Los documentos solo pueden ser visibles por el usuario asociado y, temporalmente, por entidades autorizadas por el usuario.      | 0 exposiciones indebidas conocidas por periodo de reporte. |
+| **Rnf 2.2**  |                                                | El control de acceso a documentos debe impedir accesos no autorizados.                                                           | Cobertura de ACLs efectiva.                                |
+| **Rnf 3.1**  | Autenticación                                  | El portal del operador (ciudadano/admin) debe aplicar políticas de contraseña y soportar MFA opcional.                           | Políticas activas; MFA opcional habilitada.                |
+| **Rnf 3.2**  |                                                | El canal operador↔operador debe usar mTLS y firmas HMAC u OAuth2 Client Credentials, con rotación de credenciales ≤ 180 días.    | mTLS habilitado; rotación ≤ 180 días.                      |
+| **Rnf 4.1**  | Autorización                                   | Implementar controles de autorización por recurso (RBAC/ABAC) para carpeta/documento.                                            | 0 accesos indebidos en pruebas.                            |
+| **Rnf 4.2**  |                                                | Garantizar 0 accesos indebidos a documentos en pruebas funcionales y de seguridad.                                               | 0 hallazgos críticos abiertos.                             |
+| **Rnf 5.1**  | Rendimiento / Latencia                         | La emisión de URLs pre-firmadas debe cumplir p50 ≤ 200 ms y p95 ≤ 500 ms.                                                        | p50 ≤ 200 ms; p95 ≤ 500 ms.                                |
+| **Rnf 5.2**  |                                                | El procesamiento de metadatos de transferencia operador↔operador debe cumplir p95 ≤ 2 s (excluye I/O de binario).                | p95 ≤ 2 s.                                                 |
+| **Rnf 6.1**  | Usabilidad                                     | La interfaz debe ser utilizable por la población general, incluyendo usuarios con baja apropiación tecnológica.                  | Tasa de éxito ≥ 95 % en tareas clave.                      |
+| **Rnf 6.2**  |                                                | Los flujos clave (registro, autenticación y subida) deben cumplir WCAG 2.1 AA.                                                   | Conformidad WCAG 2.1 AA.                                   |
+| **Rnf 7.1**  | Escalabilidad                                  | La solución debe escalar para cobertura nacional sin violar SLOs.                                                                | SLOs mantenidos en picos.                                  |
+| **Rnf 7.2**  |                                                | El tiempo de autoscaling ante picos debe ser < 60 s bajo la carga objetivo.                                                      | < 60 s.                                                    |
+| **Rnf 8.1**  | Almacenamiento                                 | Los documentos certificados deben mantenerse sin limitación de tamaño.                                                           | Sin límite para certificados.                              |
+| **Rnf 8.2**  |                                                | La plataforma de almacenamiento debe garantizar alta durabilidad de objetos (≈ 11×9).                                            | Durabilidad ≈ 11×9.                                        |
+| **Rnf 9.1**  | Observabilidad                                 | Los flujos críticos (subida de documentos y transferencia) deben tener trazabilidad ≥ 90 % con métricas y logs correlacionables. | ≥ 90 % cobertura de trazas.                                |
+| **Rnf 9.2**  |                                                | Deben existir tableros y alertas para disponibilidad, latencia y errores de los CU3 y CU5.                                       | Dashboards y alertas activos.                              |
+| **Rnf 10.1** | Resiliencia                                    | Deben existir circuit breakers, timeouts y reintentos con backoff + jitter en llamadas externas.                                 | Estrategias activas y testeadas.                           |
+| **Rnf 10.2** |                                                | Debe existir cola de mensajes con DLQ para fallos de ingestión/transferencia y una tasa de reintentos exitosos ≥ 95 %.           | ≥ 95 % reintentos exitosos; DLQ configurada.               |
+| **Rnf 11.1** | Privacidad y logs                              | Se debe minimizar PII en logs y aplicar mascaramiento donde corresponda.                                                         | 0 PII sensible en logs.                                    |
+| **Rnf 11.2** |                                                | La retención y borrado de logs deben cumplir la política definida para el proyecto.                                              | Retención conforme a política.                             |
+| **Rnf 12.1** | Restricción Arquitectónica: Rol del hub MinTIC | El hub actúa como directorio y registro; no transporta documentos.                                                               | 0 payload cursado por el hub.                              |
+| **Rnf 12.2** |                                                | Minimizar información y transacciones cursadas por el hub.                                                                       | Solo llamadas de registro/consulta.                        |
 
 ---
 
