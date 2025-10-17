@@ -8,33 +8,21 @@
 
 ---
 
-## Casos de uso.
+## Casos de uso:
 
-### **CU1 – Crear ciudadano**
-
-Alta de ciudadano en el operador y notificación al hub.
-
-### **CU2 – Autenticación de usuarios**
-
-Inicio de sesión en el portal del operador.
-
-### **CU3 – Subir documentos**
-
-Carga/descarga mediante URLs pre-firmadas; registro de metadatos.
-
-### **CU4 – Autenticar/Firmar documentos**
-
-Notificar autenticación de documento ante el hub.
-
-### **CU5 – Transferencia de operador**
-
-Transferencia directa operador–operador con confirmación y desafiliación posterior en hub.
+|  Código | Caso de uso                  | Descripción                                                                                |
+| :-----: | ---------------------------- | ------------------------------------------------------------------------------------------ |
+| **CU1** | Crear ciudadano              | Alta de ciudadano en el operador y notificación al hub.                                    |
+| **CU2** | Autenticación de usuarios    | Inicio de sesión en el portal del operador.                                                |
+| **CU3** | Subir documentos             | Carga/descarga mediante URLs pre-firmadas; registro de metadatos.                          |
+| **CU4** | Autenticar/Firmar documentos | Notificar autenticación de documento ante el hub.                                          |
+| **CU5** | Transferencia de operador    | Transferencia directa operador–operador con confirmación y desafiliación posterior en hub. |
 
 ---
 
-## ⚙️ Requisitos funcionales de la aplicación
+## Requisitos funcionales de la aplicación:
 
-### **Gestión de cuentas y registro de ciudadanos**
+### **Gestión de cuentas y registro de ciudadanos.**
 
 | Código     | Descripción                                                                                                                   |
 | :--------- | :---------------------------------------------------------------------------------------------------------------------------- |
@@ -47,7 +35,7 @@ Transferencia directa operador–operador con confirmación y desafiliación pos
 
 ---
 
-### **Almacenamiento y gestión de documentos**
+### **Almacenamiento y gestión de documentos.**
 
 | Código     | Descripción                                                                                                                            |
 | :--------- | :------------------------------------------------------------------------------------------------------------------------------------- |
@@ -61,7 +49,7 @@ Transferencia directa operador–operador con confirmación y desafiliación pos
 
 ---
 
-### **Interoperabilidad y flujo de documentos**
+### **Interoperabilidad y flujo de documentos.**
 
 | Código     | Descripción                                                                                                                                                                                         |
 | :--------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -72,7 +60,7 @@ Transferencia directa operador–operador con confirmación y desafiliación pos
 
 ---
 
-## 🧠 Requisitos no funcionales
+## Requisitos no funcionales:
 
 | Categoría    | Requisito                                      | Calidad del servicio o restricción asociada                                                                                     |
 | :----------- | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
@@ -103,7 +91,7 @@ Transferencia directa operador–operador con confirmación y desafiliación pos
 
 ---
 
-## 🧾 Mapeo Requerimientos No Funcionales vs QoS
+## Mapeo Requerimientos No Funcionales vs QoS:
 
 | Atributo de Calidad (QoS / ISO 25010)                 | SLI (Métrica)                                 | SLO (Objetivo)                                       | Verificación / Evidencia                                  |
 | :---------------------------------------------------- | :-------------------------------------------- | :--------------------------------------------------- | :-------------------------------------------------------- |
