@@ -22,7 +22,7 @@ El operador proporciona servicios para:
 * Transferencia segura de ciudadanos entre operadores, validada por el Hub MinTIC.
 
 ### **Diagrama.**
-<img width="4000" height="700" alt="Untitled diagram-2025-10-17-072503" src="https://github.com/user-attachments/assets/aa0236ba-9cdf-40ff-a141-c5e4a3f4a217" />
+<img width="4000" height="500" alt="Untitled diagram-2025-10-17-072503" src="https://github.com/user-attachments/assets/aa0236ba-9cdf-40ff-a141-c5e4a3f4a217" />
 
 ### **En resumen.**
 
