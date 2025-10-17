@@ -6,15 +6,11 @@
 * Manuel Alejandro Quistial Jurado
 * Laura Danniela Zárate Guerrero
 
----
-
 ## Overview del Proyecto:
 
 ### **Objetivo del Proyecto.**
 
 Desarrollar la arquitectura de software del **Operador de Carpeta Ciudadana**, responsable de gestionar la afiliación, autenticación y transferencia segura de ciudadanos entre operadores, garantizando la interoperabilidad con el **Hub MinTIC (GovCarpeta)** y el cumplimiento de los requisitos de seguridad, disponibilidad y confidencialidad definidos por el marco nacional.
-
----
 
 ### **Alcance.**
 
@@ -25,14 +21,8 @@ El operador proporciona servicios para:
 * Almacenamiento y gestión de documentos certificados y temporales.
 * Transferencia segura de ciudadanos entre operadores, validada por el Hub MinTIC.
 
----
-
 ### **Diagrama.**
 <img width="4000" height="700" alt="Untitled diagram-2025-10-17-072503" src="https://github.com/user-attachments/assets/aa0236ba-9cdf-40ff-a141-c5e4a3f4a217" />
-
----
-
----
 
 ### **En resumen.**
 
