@@ -88,25 +88,24 @@
 | **Rnf 11.2** |                                                | La retención y borrado de logs deben cumplir la política definida para el proyecto.                                              | Retención conforme a política.                             |
 | **Rnf 12.1** | Restricción Arquitectónica: Rol del hub MinTIC | El hub actúa como directorio y registro; no transporta documentos.                                                               | 0 payload cursado por el hub.                              |
 | **Rnf 12.2** |                                                | Minimizar información y transacciones cursadas por el hub.                                                                       | Solo llamadas de registro/consulta.                        |
-
 ---
 
-## Mapeo Requerimientos No Funcionales vs QoS:
+## Mapeo Requerimientos No Funcionales vs QoS
 
-| Atributo de Calidad (QoS / ISO 25010)                 | SLI (Métrica)                                 | SLO (Objetivo)                                       | Verificación / Evidencia                                  |
-| :---------------------------------------------------- | :-------------------------------------------- | :--------------------------------------------------- | :-------------------------------------------------------- |
-| **Rnf 1.1–1.2** – Disponibilidad / Continuidad        | Uptime API; Uptime acceso a documentos        | API ≥ 99.5%/mes; Docs ≥ 99.9%/mes                    | Health checks, status page, reporte mensual               |
-| **Rnf 2.1–2.2** – Seguridad–Confidencialidad          | Incidentes/mes; % ACL correctas               | 0 incidentes; ≥ 99.99% ACL                           | Auditoría de permisos, revisión de logs, pentest          |
-| **Rnf 3.1–3.2** – Seguridad–Autenticación             | Éxito login; adopción MFA; sesiones inválidas | ≥ 99% éxito; ≥ 30% MFA (opcional); 0 falsos críticos | Pruebas de login; telemetría de sesión; hardening cookies |
-| **Rnf 4.1–4.2** – Seguridad–Autorización              | 401/403 mal configurados; cobertura de reglas | 0 exposiciones; ≥ 95% cobertura                      | Tests funcionales/seguridad; matriz RBAC/ABAC             |
-| **Rnf 5.1–5.2** – Eficiencia del rendimiento          | p50/p95 pre-firmadas; p95 metadatos O↔O       | 200/500 ms; 2 s                                      | Benchmarks; tracing; pruebas de carga                     |
-| **Rnf 6.1–6.2** – Usabilidad / Accesibilidad          | Éxito de tareas; conformidad WCAG             | ≥ 95% éxito; WCAG 2.1 AA                             | Pruebas con usuarios; auditoría axe/manual                |
-| **Rnf 7.1–7.2** – Capacidad / Elasticidad             | RPS sostenido; tiempo de autoscaling          | Mantener SLOs; < 60 s                                | Stress/soak tests; capacity planning                      |
-| **Rnf 8.1–8.2** – Durabilidad / Capacidad             | Durabilidad objetos; límites                  | Certificados sin límite; ≈ 11×9                      | Lifecycle; verificación de integridad                     |
-| **Rnf 9.1–9.2** – Monitorización / Trazabilidad       | Cobertura de trazas; dashboards/KPIs          | ≥ 90% trazabilidad; dashboards activos               | Tracing CU3/CU5; alertas                                  |
-| **Rnf 10.1–10.2** – Confiabilidad–Tolerancia a fallos | % reintentos OK; errores transitorios         | ≥ 95% reintentos OK; 0 pérdidas por timeout          | Circuit breakers; backoff+jitter; DLQ                     |
-| **Rnf 11.1–11.2** – Seguridad–Cumplimiento/Privacidad | PII en logs; retención                        | 0 PII sensible; retención OK                         | Escaneo de logs; políticas de retención/borrado           |
-| **Rnf 12.1–12.2** – Eficiencia arquitectónica         | Payload por hub; # transacciones              | 0 payload; solo registro/consulta                    | Revisión arquitectura; logs del hub                       |
+|                   | **Atributo de Calidad (QoS / ISO 25010)** | **SLI (Métrica)**                             | **SLO (Objetivo)**                                   | **Verificación / Evidencia**                              |
+| :---------------- | :---------------------------------------- | :-------------------------------------------- | :--------------------------------------------------- | :-------------------------------------------------------- |
+| **Rnf 1.1–1.2**   | Disponibilidad / Continuidad              | Uptime API; Uptime acceso a documentos        | API ≥ 99.5%/mes; Docs ≥ 99.9%/mes                    | Health checks, status page, reporte mensual               |
+| **Rnf 2.1–2.2**   | Seguridad–Confidencialidad                | Incidentes/mes; % ACL correctas               | 0 incidentes; ≥ 99.99% ACL                           | Auditoría de permisos, revisión de logs, pentest          |
+| **Rnf 3.1–3.2**   | Seguridad–Autenticación                   | Éxito login; adopción MFA; sesiones inválidas | ≥ 99% éxito; ≥ 30% MFA (opcional); 0 falsos críticos | Pruebas de login; telemetría de sesión; hardening cookies |
+| **Rnf 4.1–4.2**   | Seguridad–Autorización                    | 401/403 mal configurados; cobertura de reglas | 0 exposiciones; ≥ 95% cobertura                      | Tests funcionales/seguridad; matriz RBAC/ABAC             |
+| **Rnf 5.1–5.2**   | Eficiencia del rendimiento                | p50/p95 pre-firmadas; p95 metadatos O↔O       | 200/500 ms; 2 s                                      | Benchmarks; tracing; pruebas de carga                     |
+| **Rnf 6.1–6.2**   | Usabilidad / Accesibilidad                | Éxito de tareas; conformidad WCAG             | ≥ 95% éxito; WCAG 2.1 AA                             | Pruebas con usuarios; auditoría axe/manual                |
+| **Rnf 7.1–7.2**   | Capacidad / Elasticidad                   | RPS sostenido; tiempo de autoscaling          | Mantener SLOs; < 60 s                                | Stress/soak tests; capacity planning                      |
+| **Rnf 8.1–8.2**   | Durabilidad / Capacidad                   | Durabilidad objetos; límites                  | Certificados sin límite; ≈ 11×9                      | Lifecycle; verificación de integridad                     |
+| **Rnf 9.1–9.2**   | Monitorización / Trazabilidad             | Cobertura de trazas; dashboards/KPIs          | ≥ 90% trazabilidad; dashboards activos               | Tracing CU3/CU5; alertas                                  |
+| **Rnf 10.1–10.2** | Confiabilidad–Tolerancia a fallos         | % reintentos OK; errores transitorios         | ≥ 95% reintentos OK; 0 pérdidas por timeout          | Circuit breakers; backoff+jitter; DLQ                     |
+| **Rnf 11.1–11.2** | Seguridad–Cumplimiento/Privacidad         | PII en logs; retención                        | 0 PII sensible; retención OK                         | Escaneo de logs; políticas de retención/borrado           |
+| **Rnf 12.1–12.2** | Eficiencia arquitectónica                 | Payload por hub; # transacciones              | 0 payload; solo registro/consulta                    | Revisión arquitectura; logs del hub                       |
 
 ---
 
