@@ -1,4 +1,4 @@
-# Deliverable 1 – Proyecto Arquitectura de Software
+# Proyecto Arquitectura de Software
 
 **Integrantes:**
 
